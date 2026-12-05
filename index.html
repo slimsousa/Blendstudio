@@ -145,6 +145,21 @@
     .testimonial-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.85; color: var(--charcoal); }
     .testimonial-quote p { margin-bottom: 1.3rem; }
     .testimonial-quote p:last-child { margin-bottom: 0; }
+    .testimonial-headline { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.2; color: var(--charcoal); margin: 0.4rem 0 0.2rem; }
+    .testimonial-headline em { color: var(--gold); font-style: italic; }
+    .cred-strip { text-align: center; margin-top: 1.8rem; }
+    .cred-eyebrow { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(247,243,238,0.6); margin-bottom: 0.45rem; }
+    .cred-line { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); line-height: 1.9; max-width: 44rem; margin: 0 auto; }
+    .cred-line span { color: rgba(247,243,238,0.45); margin: 0 0.35em; }
+    #expect .ex-venues { text-align: center; margin: -1.6rem auto 3rem; max-width: 46rem; }
+    #expect .ex-venues-eyebrow { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.5rem; text-shadow: 0 1px 3px rgba(20,18,16,0.6), 0 2px 18px rgba(20,18,16,0.85); }
+    #expect .ex-venues-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; line-height: 1.7; color: var(--cream); text-shadow: 0 1px 3px rgba(20,18,16,0.6), 0 2px 18px rgba(20,18,16,0.85); }
+    #expect .ex-venues-line span { color: var(--gold-light); margin: 0 0.3em; font-style: normal; }
+    @media (max-width: 700px) {
+      .cred-line { font-size: 0.64rem; letter-spacing: 0.14em; padding: 0 1rem; }
+      #expect .ex-venues { margin: -1rem auto 2.2rem; padding: 0 0.5rem; }
+      #expect .ex-venues-line { font-size: 1.02rem; }
+    }
     .testimonial-attribution { margin-top: 2.2rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 
     /* SERVICES */
@@ -370,6 +385,11 @@
   </a>
   <a target="_blank" href="https://www.stylemepretty.com/vendor-profile/blend-studio-2?utm_source=badges&utm_campaign=profilemembers&utm_medium=website"><img src="https://sharp2.stylemepretty.com/uploads/frontend/components/assets/profile-badge$!300x.png" alt="Style Me Pretty Profile Badge" style="width:100px;height:auto;" /></a>
 </div>
+<!-- Credentials strip -->
+<div class="cred-strip">
+  <p class="cred-eyebrow">Credits &amp; Experience</p>
+  <p class="cred-line">Platinum Magazine Cover <span>&middot;</span> Miss Massachusetts <span>&middot;</span> Bobbi Brown <span>&middot;</span> Chanel <span>&middot;</span> NARS <span>&middot;</span> Dior <span>&middot;</span> M.A.C.</p>
+</div>
 
   </div>
   <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Scroll</span></div>
@@ -571,6 +591,10 @@
     <h2 class="section-title" style="color:var(--cream);">When you book with Blend,<br/><em>I come to you.</em></h2>
     <div class="divider"></div>
     <p class="ex-intro">Your home, hotel, or venue becomes a professional makeup studio for the morning. Everything arrives with me, so you don't have to travel or think about a thing.</p>
+    <div class="ex-venues">
+      <p class="ex-venues-eyebrow">Recently At</p>
+      <p class="ex-venues-line">Chatham Bars Inn <span>&middot;</span> Wequassett Resort <span>&middot;</span> Wychmere Beach Club <span>&middot;</span> Martha's Vineyard <span>&middot;</span> Boston Harbor Hotel <span>&middot;</span> Kimpton Marlowe <span>&middot;</span> Groton Inn <span>&middot;</span> Boston Park Plaza</p>
+    </div>
 
     <div class="ex-grid">
       <div class="ex-tile">
@@ -675,6 +699,7 @@
 <section id="testimonials">
   <div class="testimonial-inner">
     <p class="section-eyebrow">Featured Review</p>
+    <h3 class="testimonial-headline">Flawless from first look <em>to last dance.</em></h3>
     <div class="divider" style="margin-left:auto; margin-right:auto;"></div>
     <blockquote class="testimonial-quote">
       <p>&ldquo;Chris really listened to what I wanted and created a look that was beautiful, elegant, and still felt like me. The makeup was flawless, photographed perfectly, and lasted all day and night without needing touch-ups&mdash;even through all the dancing!&rdquo;</p>
