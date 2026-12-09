@@ -27,13 +27,20 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Jost', sans-serif; background: var(--warm-white); color: var(--charcoal); font-weight: 300; overflow-x: hidden; }
 
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 4rem; background: rgba(253,250,247,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.5rem clamp(2rem, 3.5vw, 4rem); background: rgba(253,250,247,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
     .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.12em; color: var(--charcoal); text-decoration: none; }
     .nav-logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1.1rem, 1.9vw, 2.3rem); list-style: none; }
+    .nav-links a { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.3s; }
+    /* Journal link: a touch more prominent, in the Journal's muted blue */
+    .nav-links a.nav-journal { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.12rem; letter-spacing: 0.03em; text-transform: none; color: var(--charcoal); border-bottom: 1px solid #a9c2d6; padding-bottom: 1px; }
+    .nav-links a.nav-journal:hover { color: #46708f; border-color: #46708f; }
+    /* Keep the menu on one line: tuck secondary links away on narrower laptops (all still reachable by scrolling) */
+    @media (max-width: 1560px) { .nav-links .nav-opt-1 { display: none; } }
+    @media (max-width: 1380px) { .nav-links .nav-opt-2 { display: none; } }
+    @media (max-width: 1140px) { .nav-links .nav-opt-3 { display: none; } }
     .nav-links a:hover { color: var(--charcoal); }
-    .nav-cta { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.65rem 1.6rem; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; transition: all 0.3s; }
+    .nav-cta { white-space: nowrap; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.65rem 1.4rem; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; transition: all 0.3s; }
     .nav-cta:hover { background: var(--gold); color: white; }
 
     main { padding-top: 6.5rem; }
@@ -111,13 +118,14 @@
   <a href="index.html#hero-banner" class="nav-logo">Blend<span>.</span>Studio</a>
   <ul class="nav-links">
     <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#expect">What to Expect</a></li>
+    <li class="nav-opt-3"><a href="index.html#expect">What to Expect</a></li>
     <li><a href="index.html#portfolio">Portfolio</a></li>
     <li><a href="index.html#services">Services</a></li>
-    <li><a href="index.html#process">How It Works</a></li>
-    <li><a href="index.html#testimonials">Reviews</a></li>
-    <li><a href="index.html#booking">Contact</a></li>
+    <li class="nav-opt-2"><a href="index.html#process">How It Works</a></li>
+    <li class="nav-opt-2"><a href="index.html#testimonials">Reviews</a></li>
+    <li class="nav-opt-1"><a href="index.html#booking">Contact</a></li>
     <li><a href="blend-edit.html">The Blend Edit</a></li>
+    <li><a class="nav-journal" href="blog.html">Journal</a></li>
   </ul>
   <a href="index.html#booking" class="nav-cta">Check Your Date</a>
 </nav>
