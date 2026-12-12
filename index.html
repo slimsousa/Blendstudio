@@ -867,8 +867,9 @@
   </div>
   <!-- SPECIAL OCCASION + BRIDAL VS SPECIAL OCCASION -->
   <style>
-    .occasion-compare { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--gold-light); margin-top:1.75rem; background:rgba(184,154,110,0.06); }
-    .occasion-compare > div { padding:1.8rem; }
+    .occasion-compare { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:1.25rem; }
+    .occasion-compare > div { padding:0.5rem 2.25rem 0.5rem 0; }
+    .occasion-compare > div:nth-child(2) { padding:0.5rem 0 0.5rem 2.25rem; }
     .occasion-compare > div:first-child { border-right:1px solid var(--gold-light); }
     .occasion-compare h4 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.35rem; color:var(--charcoal); margin:0 0 0.3rem; }
     .occasion-compare .oc-price { font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem; }
@@ -878,15 +879,16 @@
     .occasion-compare li { padding-left:1.1rem; position:relative; margin-bottom:0.45rem; }
     .occasion-compare li::before { content:"✦"; position:absolute; left:0; color:var(--gold); font-size:0.6rem; top:0.35rem; }
     .occasion-compare strong { color:var(--charcoal); font-weight:500; }
-    .occasion-footnote { grid-column:1 / -1; border-top:1px solid var(--gold-light); padding:1.1rem 1.8rem !important; text-align:center; }
+    .occasion-footnote { grid-column:1 / -1; padding:1.5rem 0 0 !important; }
     .occasion-footnote p { margin:0; font-style:italic; }
     @media (max-width: 900px) {
       .occasion-compare { grid-template-columns:1fr; }
-      .occasion-compare > div:first-child { border-right:none; border-bottom:1px solid var(--gold-light); }
+      .occasion-compare > div:first-child { border-right:none; border-bottom:1px solid var(--gold-light); padding:0 0 1.75rem; }
+      .occasion-compare > div:nth-child(2) { padding:1.75rem 0 0; }
     }
   </style>
-  <div id="special-occasion" style="max-width:1000px;">
-    <p style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--charcoal);margin:2.5rem 0 0;">Bridal vs. Special Occasion <em style="color:var(--gold);">&middot; What&rsquo;s the difference?</em></p>
+  <div id="special-occasion" style="max-width:1000px;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--border);">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--charcoal);margin:0;">Bridal vs. Special Occasion <em style="color:var(--gold);">&middot; What&rsquo;s the difference?</em></p>
     <div class="occasion-compare">
       <div>
         <h4>Bridal</h4>
