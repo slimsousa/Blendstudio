@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blendstudio.design/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://blendstudio.design/blend-edit.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://blendstudio.design/blog.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://blendstudio.design/journal-ai-inspiration-photos.html</loc>
@@ -35,5 +35,9 @@
   <url>
     <loc>https://blendstudio.design/journal-hair-and-makeup-team.html</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://blendstudio.design/journal-easiest-vendor.html</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
