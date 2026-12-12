@@ -125,6 +125,14 @@
     .jr-more { align-self: flex-start; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: #46708f; border-bottom: 1px solid #a9c2d6; padding: 0.45rem 0 3px; transition: color 0.3s, border-color 0.3s; }
     .jr-card:hover .jr-more { color: var(--charcoal); border-color: var(--charcoal); }
     .jr-cta { text-align: center; margin-top: 4.5rem; }
+    .qa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; max-width: 1000px; margin: 0 auto; }
+    .qa-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #dde6ed; border-top: 3px solid #46708f; padding: 2.2rem 2rem 2rem; text-decoration: none; color: var(--charcoal); transition: transform 0.3s, box-shadow 0.3s; }
+    .qa-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(33,52,69,0.09); }
+    .qa-q { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.25; margin-bottom: 0.9rem; }
+    .qa-a { font-size: 0.98rem; line-height: 1.8; color: #5b6874; margin-bottom: 1.4rem; }
+    .qa-card .jr-more { margin-top: auto; }
+    .qa-card:hover .jr-more { color: var(--charcoal); border-color: var(--charcoal); }
+    @media (max-width: 900px) { .qa-grid { grid-template-columns: 1fr; max-width: 520px; gap: 1.2rem; } .qa-card { padding: 1.7rem 1.4rem 1.6rem; } .jr-cta { margin-top: 3rem; } }
     .jr-btn { display: inline-block; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 1.05rem 2.6rem; border: 1px solid #46708f; color: #46708f; text-decoration: none; transition: all 0.3s; }
     .jr-btn:hover { background: #46708f; color: #fff; }
     @media (max-width: 900px) {
@@ -754,36 +762,34 @@
 <!-- THE BLEND JOURNAL (featured articles; full list lives on blog.html) -->
 <section id="journal" aria-labelledby="journal-title">
   <div class="jr-head">
-    <p class="jr-eyebrow">Notes from the Chair</p>
-    <h2 class="jr-title" id="journal-title">The <em>Blend</em> Journal</h2>
-    <p class="jr-lede">Nearly 30 years of artistry. A little wisdom along the way.</p>
+    <p class="jr-eyebrow">From The Blend Journal</p>
+    <h2 class="jr-title" id="journal-title">Real Questions, <em>Honest</em> Answers</h2>
     <div class="jr-rule"></div>
-    <p class="jr-intro">Honest advice, thoughtful insights, and a behind-the-scenes look at bridal beauty. Written to help you feel prepared, comfortable, and confident on your wedding day.</p>
+    <p class="jr-intro">After nearly 30 years of wedding mornings, these come up every season. Here's what I tell my brides.</p>
   </div>
-  <div class="jr-grid">
-    <a class="jr-card" href="journal-ai-inspiration-photos.html">
-      <div class="jr-img"><img src="blog-real-skin.jpg" alt="Bride with freckles and natural, skin-first bridal makeup checking her look in a hand mirror" width="1050" height="1400" loading="lazy" style="object-position: 50% 22%"></div>
-      <span class="jr-num">No. 01</span>
-      <h3>Brought an AI Photo to Your Bridal Preview?</h3>
-      <p>Why filtered inspiration photos are fine, and the one question that turns them into a look that works.</p>
-      <span class="jr-more">Read More</span>
+  <div class="qa-grid">
+    <a class="qa-card" href="journal-rainy-wedding-morning.html">
+      <p class="qa-q">What if it rains on my wedding day?</p>
+      <p class="qa-a">Your makeup will hold. I've worked through a nor'easter more than once, and I plan for the weather.</p>
+      <span class="jr-more">Read the full answer</span>
     </a>
-    <a class="jr-card" href="journal-bridal-preview-questions.html">
-      <div class="jr-img"><img src="blog-chris-at-work.jpg" alt="Makeup artist Christopher misting setting spray on a client during a bridal makeup preview" width="933" height="1400" loading="lazy" style="object-position: 50% 18%"></div>
-      <span class="jr-num">No. 02</span>
-      <h3>Your Bridal Preview Starts With a Conversation</h3>
-      <p>The questions I'll ask before I pick up a brush, from your skin type to whether you'll be crying.</p>
-      <span class="jr-more">Read More</span>
+    <a class="qa-card" href="journal-step-away-and-eat.html">
+      <p class="qa-q">Can I eat once my makeup is on?</p>
+      <p class="qa-a">Please do. Eat something real, and I'll reapply your lip color after.</p>
+      <span class="jr-more">Read the full answer</span>
     </a>
-    <a class="jr-card" href="journal-wedding-morning-go-to-person.html">
-      <div class="jr-img"><img src="blog-calm-morning.jpg" alt="Bride in a strapless satin gown in a calm, bright getting-ready room on her wedding morning" width="793" height="1400" loading="lazy" style="object-position: 50% 20%"></div>
-      <span class="jr-num">No. 03</span>
-      <h3>Let the Bride Have Some Peace</h3>
-      <p>Why you need one go-to person on your wedding morning, and exactly what they should handle.</p>
-      <span class="jr-more">Read More</span>
+    <a class="qa-card" href="journal-every-wedding-party-has-one.html">
+      <p class="qa-q">Should I tell you about the late or nervous ones in my party?</p>
+      <p class="qa-a">Yes. A quick heads-up helps me plan the morning around real people.</p>
+      <span class="jr-more">Read the full answer</span>
+    </a>
+    <a class="qa-card" href="journal-easiest-vendor.html">
+      <p class="qa-q">Why is booking with you easy?</p>
+      <p class="qa-a">Clear pricing, no early-start fees and replies within 24 hours.</p>
+      <span class="jr-more">Read the full answer</span>
     </a>
   </div>
-  <div class="jr-cta"><a class="jr-btn" href="blog.html">Explore the Journal</a></div>
+  <div class="jr-cta"><a class="jr-btn" href="blog.html">Read the Full Answers in the Journal</a></div>
 </section>
 
 <section id="testimonials">
