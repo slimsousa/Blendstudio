@@ -864,7 +864,54 @@
       <p class="service-desc">You&rsquo;ve thought about everyone else. This appointment is for you.</p>
       <p class="service-price">$150 <span>/ up to 90 minutes</span></p>
     </div>
-  </div>  <p class="services-note">✦ Travel within 50 miles of Middleboro is complimentary. Extended travel is available; applicable fees will be included in your custom quote.</p>
+  </div>
+  <!-- SPECIAL OCCASION + BRIDAL VS SPECIAL OCCASION -->
+  <style>
+    .occasion-compare { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--gold-light); margin-top:1.75rem; background:rgba(184,154,110,0.06); }
+    .occasion-compare > div { padding:1.8rem; }
+    .occasion-compare > div:first-child { border-right:1px solid var(--gold-light); }
+    .occasion-compare h4 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.35rem; color:var(--charcoal); margin:0 0 0.3rem; }
+    .occasion-compare .oc-price { font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem; }
+    .occasion-compare p, .occasion-compare li { font-size:0.85rem; line-height:1.8; color:var(--muted); }
+    .occasion-compare p { margin:0 0 0.6rem; }
+    .occasion-compare ul { list-style:none; padding:0; margin:0; }
+    .occasion-compare li { padding-left:1.1rem; position:relative; margin-bottom:0.45rem; }
+    .occasion-compare li::before { content:"✦"; position:absolute; left:0; color:var(--gold); font-size:0.6rem; top:0.35rem; }
+    .occasion-compare strong { color:var(--charcoal); font-weight:500; }
+    .occasion-footnote { grid-column:1 / -1; border-top:1px solid var(--gold-light); padding:1.1rem 1.8rem !important; text-align:center; }
+    .occasion-footnote p { margin:0; font-style:italic; }
+    @media (max-width: 900px) {
+      .occasion-compare { grid-template-columns:1fr; }
+      .occasion-compare > div:first-child { border-right:none; border-bottom:1px solid var(--gold-light); }
+    }
+  </style>
+  <div id="special-occasion" style="max-width:1000px;">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--charcoal);margin:2.5rem 0 0;">Bridal vs. Special Occasion <em style="color:var(--gold);">&middot; What&rsquo;s the difference?</em></p>
+    <div class="occasion-compare">
+      <div>
+        <h4>Bridal</h4>
+        <p class="oc-price">Bride $200 &nbsp;&middot;&nbsp; Bridal Party $150 / person</p>
+        <p>Your wedding day asks more of your makeup, and more of me:</p>
+        <ul>
+          <li><strong>Wedding-day skin prep</strong> built to keep your skin smooth and fresh from first look to last dance</li>
+          <li><strong>Long-wear setting sprays</strong> chosen to hold through tears, hugs, heat and hours of photos</li>
+          <li><strong>Early starts, no extra fees.</strong> Dawn start times are included, never added on</li>
+          <li><strong>Planning and coordination:</strong> timeline planning with your hairstylist and photographer, plus your contract and booking handled start to finish</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Special Occasion</h4>
+        <p class="oc-price">$150 / person + $25 appointment fee</p>
+        <p>Baby showers, galas, milestone birthdays, photoshoots and every celebration in between. Your full, personalized look, brought to you.</p>
+        <p>The <strong>$25 appointment fee</strong> covers packing, setup and breakdown for your visit. It&rsquo;s charged once per appointment, no matter how many people book.</p>
+        <p>Travel works the same as for weddings: complimentary within 50 miles of Middleboro, with any travel fee beyond that included in your quote.</p>
+      </div>
+      <div class="occasion-footnote">
+        <p>Same artistry, same care. Bridal pricing reflects the prep, products and planning a wedding day requires.</p>
+      </div>
+    </div>
+  </div>
+  <p class="services-note">✦ <strong style="font-style:normal;color:var(--charcoal);">Travel, all services:</strong> complimentary within 50 miles of Middleboro. For events farther away, a travel fee based on distance will be included in your custom quote.</p>
   <div class="island-note" style="margin-top:1.75rem;padding:1.6rem 1.8rem;border:1px solid var(--gold-light);background:rgba(184,154,110,0.06);max-width:760px;">
     <p style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--charcoal);margin:0 0 0.6rem;">Island Weddings <em style="color:var(--gold);">&middot; Martha&rsquo;s Vineyard</em></p>
     <p style="font-size:0.85rem;line-height:1.8;color:var(--muted);margin:0 0 0.6rem;">A flat <strong style="color:var(--charcoal);">$350 island travel fee</strong> covers round-trip ferry tickets and travel to and from the ferry.</p>
