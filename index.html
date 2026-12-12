@@ -131,6 +131,18 @@
     .qa-q { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.25; margin-bottom: 0.9rem; }
     .qa-a { font-size: 0.98rem; line-height: 1.8; color: #5b6874; margin-bottom: 1.4rem; }
     .qa-card .jr-more { margin-top: auto; }
+    .ask-box { max-width: 680px; margin: 5rem auto 0; padding: 3rem 2.6rem; background: #e6eef4; border: 1px solid #d8e3eb; text-align: center; }
+    .ask-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; color: var(--charcoal); margin-bottom: 0.8rem; }
+    .ask-sub { font-size: 0.95rem; line-height: 1.8; color: #5b6874; max-width: 50ch; margin: 0 auto 2rem; }
+    .ask-form { text-align: left; }
+    .ask-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .ask-field { display: block; margin-bottom: 1rem; }
+    .ask-field span { display: block; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #46708f; margin-bottom: 0.45rem; }
+    .ask-field input, .ask-field textarea { width: 100%; box-sizing: border-box; font-family: 'Jost', sans-serif; font-size: 1rem; font-weight: 300; color: var(--charcoal); background: #fff; border: 1px solid #c9d7e2; border-radius: 0; padding: 0.8rem 0.9rem; }
+    .ask-field input:focus, .ask-field textarea:focus { outline: none; border-color: #46708f; }
+    .ask-field textarea { resize: vertical; min-height: 110px; }
+    .ask-form .ask-btn { display: block; margin: 0.6rem auto 0; background: transparent; cursor: pointer; font-family: 'Jost', sans-serif; }
+    @media (max-width: 700px) { .ask-box { margin-top: 3.5rem; padding: 2.2rem 1.3rem; } .ask-row { grid-template-columns: 1fr; gap: 0; } }
     .qa-card:hover .jr-more { color: var(--charcoal); border-color: var(--charcoal); }
     @media (max-width: 900px) { .qa-grid { grid-template-columns: 1fr; max-width: 520px; gap: 1.2rem; } .qa-card { padding: 1.7rem 1.4rem 1.6rem; } .jr-cta { margin-top: 3rem; } }
     .jr-btn { display: inline-block; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 1.05rem 2.6rem; border: 1px solid #46708f; color: #46708f; text-decoration: none; transition: all 0.3s; }
@@ -790,6 +802,22 @@
     </a>
   </div>
   <div class="jr-cta"><a class="jr-btn" href="blog.html">Read the Full Answers in the Journal</a></div>
+  <div class="ask-box" id="ask">
+    <p class="jr-eyebrow">Ask Christopher</p>
+    <h3 class="ask-title">Have a question that isn't here?</h3>
+    <p class="ask-sub">Ask me anything about your wedding morning. I'll answer you personally by email, and your question might inspire the next Journal post (no names, ever).</p>
+    <form class="ask-form" action="https://formspree.io/f/xwvydbod" method="POST">
+      <input type="hidden" name="_subject" value="Ask Christopher: new question from the website">
+      <input type="hidden" name="form_type" value="Ask Christopher (Journal question)">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="ask-row">
+        <label class="ask-field"><span>First Name</span><input type="text" name="name" required autocomplete="given-name"></label>
+        <label class="ask-field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label class="ask-field"><span>Your Question</span><textarea name="question" rows="4" required placeholder="What's on your mind?"></textarea></label>
+      <button type="submit" class="jr-btn ask-btn">Send My Question</button>
+    </form>
+  </div>
 </section>
 
 <section id="testimonials">
@@ -1108,7 +1136,7 @@
     </div>
     <div class="form-group"><label>Services Needed</label><select name="services"><option value="">Select a service...</option><option>Bridal Makeup Only</option><option>Bridal + Bridal Party</option><option>Bridal Makeup Preview Only</option><option>Mother of the Wedding Makeup Preview</option><option>Full Package (Bride + Party + Preview)</option><option>Other / Not Sure Yet</option></select></div>
     <div class="form-group"><label>Party Size (approx.)</label><input type="number" name="party_size" placeholder="e.g. 5" min="1" /></div>
-    <div class="form-group"><label>How Did You Hear About Blend Studio?</label><select name="referral_source" required><option value="">Select one...</option><option>Instagram</option><option>Google Search</option><option>The Knot</option><option>WeddingWire</option><option>Provincetown Weddings</option><option>Friend or Family Referral</option><option>Wedding Vendor Referral (planner, photographer, venue)</option><option>Other</option></select></div>
+    <div class="form-group"><label>How Did You Hear About Blend Studio?</label><select name="referral_source" required><option value="">Select one...</option><option>Instagram</option><option>Google Search</option><option>The Blend Journal</option><option>The Knot</option><option>WeddingWire</option><option>Provincetown Weddings</option><option>Friend or Family Referral</option><option>Wedding Vendor Referral (planner, photographer, venue)</option><option>Other</option></select></div>
     <div class="form-group"><label>Tell Me About Your Vision</label><textarea name="message" placeholder="Describe your style, inspiration, or anything you'd like me to know..."></textarea></div>
     <button type="submit" class="form-submit">Send Inquiry</button>
   </form>
