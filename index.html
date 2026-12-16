@@ -1205,5 +1205,25 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
 </footer>
 <a href="#booking" class="mobile-cta">Check Your Date</a>
 <div class="footer-bottom">&copy; Blend Studio. All rights reserved.</div>
+<!-- Inquiry tracking: Meta Pixel + Google Analytics -->
+<script>
+(function(){
+  function track(form, metaEvent, gaEvent, label){
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      if(e.defaultPrevented || form.getAttribute('data-sent')) return;
+      e.preventDefault();
+      form.setAttribute('data-sent','1');
+      var done=false;
+      function go(){ if(done) return; done=true; HTMLFormElement.prototype.submit.call(form); }
+      try{ if(window.fbq) fbq('track', metaEvent, {content_name: label}); }catch(_){}
+      try{ if(window.gtag) gtag('event', gaEvent, {form_name: label, event_callback: go}); }catch(_){}
+      setTimeout(go, 700);
+    });
+  }
+  track(document.querySelector('form.booking-form'), 'Lead', 'generate_lead', 'Bridal inquiry');
+  track(document.querySelector('form.ask-form'), 'Contact', 'ask_question', 'Ask Christopher');
+})();
+</script>
 </body>
 </html>

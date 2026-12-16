@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZP8SBN6QPL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZP8SBN6QPL');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tattoo Coverage Makeup | Boston, South Shore &amp; Cape Cod | Blend Studio</title>
 <meta name="description" content="Mobile airbrush tattoo coverage makeup for men and women. Water-resistant and crease-proof for weddings, job interviews and events across the South Shore, Boston, Cape Cod and Rhode Island.">
@@ -366,6 +374,25 @@ document.getElementById('tattoo-form').addEventListener('submit',function(e){
     var m=document.getElementById('form-msg');m.style.display='block';
   }
 });
+</script>
+<!-- Inquiry tracking: Meta Pixel + Google Analytics -->
+<script>
+(function(){
+  function track(form, metaEvent, gaEvent, label){
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      if(e.defaultPrevented || form.getAttribute('data-sent')) return;
+      e.preventDefault();
+      form.setAttribute('data-sent','1');
+      var done=false;
+      function go(){ if(done) return; done=true; HTMLFormElement.prototype.submit.call(form); }
+      try{ if(window.fbq) fbq('track', metaEvent, {content_name: label}); }catch(_){}
+      try{ if(window.gtag) gtag('event', gaEvent, {form_name: label, event_callback: go}); }catch(_){}
+      setTimeout(go, 700);
+    });
+  }
+  track(document.querySelector('#tattoo-form'), 'Lead', 'generate_lead', 'Tattoo coverage inquiry');
+})();
 </script>
 </body>
 </html>
