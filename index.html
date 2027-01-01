@@ -858,6 +858,44 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
 </section>
 
 
+<!-- ON-CAMERA MAKEUP BANNER (coming soon; becomes a link when the page launches) -->
+<style>
+  #on-camera-banner { position: relative; overflow: hidden; background: #1f1813; padding: clamp(1.25rem, 2.5vw, 2rem); }
+  #on-camera-banner picture, #on-camera-banner img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  #on-camera-banner img { object-fit: cover; object-position: right center; }
+  #on-camera-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,18,14,0.9) 0%, rgba(24,18,14,0.72) 36%, rgba(24,18,14,0) 62%); }
+  .ocb-frame { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; min-height: 23rem; padding: 2.5rem clamp(1.5rem, 4vw, 4rem); }
+  .ocb-corner { position: absolute; width: 2.5rem; height: 2.5rem; border: 0 solid #c9a84c; }
+  .ocb-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .ocb-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .ocb-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .ocb-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+  .ocb-eyebrow { display: flex; align-items: center; gap: 0.9rem; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #fdfaf7; margin-bottom: 1.1rem; }
+  .ocb-dot { flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #f0392b; box-shadow: 0 0 12px rgba(240,57,43,0.75); animation: ocb-rec 2s ease-in-out infinite; }
+  @keyframes ocb-rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .ocb-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.08; color: #fdfaf7; margin-bottom: 1rem; }
+  .ocb-sub { font-size: 1.05rem; line-height: 1.7; color: #ebe3d9; max-width: 25rem; }
+  @media (max-width: 700px) {
+    #on-camera-banner img { object-position: center bottom; }
+    #on-camera-banner::after { background: linear-gradient(180deg, rgba(24,18,14,0.88) 0%, rgba(24,18,14,0.7) 38%, rgba(24,18,14,0) 58%); }
+    .ocb-frame { justify-content: flex-start; min-height: 36rem; padding: 2.5rem 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ocb-dot { animation: none; } }
+</style>
+<section id="on-camera-banner" aria-label="On-camera makeup, coming soon to Blend Studio">
+  <picture>
+    <source media="(max-width: 700px)" srcset="on-camera-banner-mobile.jpg">
+    <img src="on-camera-banner.jpg" alt="" loading="lazy">
+  </picture>
+  <div class="ocb-frame">
+    <span class="ocb-corner ocb-tl" aria-hidden="true"></span><span class="ocb-corner ocb-tr" aria-hidden="true"></span>
+    <span class="ocb-corner ocb-bl" aria-hidden="true"></span><span class="ocb-corner ocb-br" aria-hidden="true"></span>
+    <p class="ocb-eyebrow"><span class="ocb-dot" aria-hidden="true"></span>Coming Soon</p>
+    <p class="ocb-title">Camera-ready,<br/>and still you.</p>
+    <p class="ocb-sub">On-camera makeup and men&rsquo;s grooming for TV, interviews, headshots and corporate video.</p>
+  </div>
+</section>
+
 <!-- THE BLEND JOURNAL (featured articles; full list lives on blog.html) -->
 <section id="journal" aria-labelledby="journal-title">
   <div class="jr-head">
