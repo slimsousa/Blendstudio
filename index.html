@@ -444,6 +444,7 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
 
 <!-- Inquire button: solid gold at the top of every screen size -->
 <style>
+  #inquire { scroll-margin-top: 3.5rem; }
   nav a.nav-cta { display: inline-block; background: var(--gold); border-color: var(--gold); color: var(--charcoal); font-size: 0.82rem; font-weight: 500; padding: 0.8rem 1.9rem; }
   nav a.nav-cta:hover { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
   @media (max-width: 900px) { nav a.nav-cta { font-size: 0.78rem; padding: 0.75rem 1.25rem; margin: -0.5rem 0; } }
@@ -456,11 +457,11 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
     <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#services">Services</a></li>
     <li class="nav-opt-2"><a href="#process">How It Works</a></li>
-    <li class="nav-opt-2"><a href="#testimonials">Reviews</a></li><li class="nav-opt-1"><a href="#booking">Contact</a></li>
+    <li class="nav-opt-2"><a href="#testimonials">Reviews</a></li><li class="nav-opt-1"><a href="#inquire">Contact</a></li>
     <li><a href="blend-edit.html">The Blend Edit</a></li>
     <li><a class="nav-journal" href="blog.html">Journal</a></li>
   </ul>
-  <a href="#booking" class="nav-cta">Inquire</a>
+  <a href="#inquire" class="nav-cta">Inquire</a>
 </nav>
 
 <section id="hero-banner">
@@ -471,7 +472,7 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
     <h1 class="hero-title">Your most<br/><em>beautiful</em><br/>day begins here.</h1>
     <p class="hero-sub">Classic technique meets modern artistry. Timeless looks crafted for the bride who wants to feel effortlessly, authentically herself.</p>
     <div class="hero-actions">
-      <a href="#booking" class="btn-primary">Inquire About Your Date</a>
+      <a href="#inquire" class="btn-primary">Inquire About Your Date</a>
       <a href="#portfolio" class="btn-outline-light hero-portfolio-btn">View Portfolio</a>
       <a href="blend-edit.html" class="btn-outline-light">Shop My Kit</a>
     </div><!-- As Seen On Badges -->
@@ -578,7 +579,7 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
       <h2 class="po-title">Reserve your 2027 wedding date by January&nbsp;31,&nbsp;2027, and receive a <em>complimentary bridal preview.</em></h2>
       <div class="po-rule"></div>
       <p class="po-terms">Applies when the signed contract and retainer are received by January&nbsp;31,&nbsp;2027, for bookings that meet the $650 wedding-day minimum.</p>
-      <a href="#booking" class="po-cta">Inquire About Your Date</a>
+      <a href="#inquire" class="po-cta">Inquire About Your Date</a>
     </div>
   </div>
 </section>
@@ -614,7 +615,7 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
     <p class="sly-q">Already picturing your wedding morning: twelve people, one bathroom and a timeline running fifteen minutes behind?</p>
     <p class="sly-turn">Then I think we&rsquo;re going to get along beautifully.</p>
     <p class="sly-close">Your makeup will be made for your face, never a template. And when the morning gets a little chaotic, I&rsquo;ll be the calmest person in the room.</p>
-    <a href="#booking" class="btn-primary">Let&rsquo;s Talk About Your Wedding</a>
+    <a href="#inquire" class="btn-primary">Let&rsquo;s Talk About Your Wedding</a>
   </div>
 </section>
 
@@ -1207,7 +1208,7 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
       <div class="booking-detail"><div class="detail-icon">📷</div><div class="detail-text"><strong>Instagram</strong><p><a href="https://www.instagram.com/design.blendstudio" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-light);">@design.blendstudio</a></p></div></div>
     </div>
   </div>
-  <form class="booking-form" action="https://formspree.io/f/xwvydbod" method="POST">
+  <form class="booking-form" id="inquire" action="https://formspree.io/f/xwvydbod" method="POST">
     <p class="form-title">Inquire About Your Date</p>
     <div class="form-row">
       <div class="form-group"><label>First Name</label><input type="text" name="first_name" placeholder="Jane" /></div>
@@ -1306,6 +1307,37 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
   }
   track(document.querySelector('form.booking-form'), 'Lead', 'generate_lead', 'Bridal inquiry');
   track(document.querySelector('form.ask-form'), 'Contact', 'ask_question', 'Ask Christopher');
+})();
+</script>
+<script>
+/* Buttons that go to the inquiry form or calendar: land in the right spot even while photos above are still loading */
+(function () {
+  var stop = null;
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (stop) stop();
+    var evs = ['wheel', 'touchstart', 'keydown', 'mousedown'], end = Date.now() + 4000, timer;
+    function align() { el.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+    stop = function () { clearInterval(timer); evs.forEach(function (e) { window.removeEventListener(e, mine); }); stop = null; };
+    var mine = stop;
+    evs.forEach(function (e) { window.addEventListener(e, mine, { passive: true }); });
+    align();
+    var last = el.getBoundingClientRect().top;
+    timer = setInterval(function () {
+      if (Date.now() > end) { mine(); return; }
+      if (Math.abs(el.getBoundingClientRect().top - last) > 2) { align(); last = el.getBoundingClientRect().top; }
+    }, 100);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#inquire"], a[href="#booking"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var id = a.getAttribute('href').slice(1);
+    try { history.pushState(null, '', '#' + id); } catch (_) {}
+    go(id);
+  });
+  if (location.hash === '#inquire' || location.hash === '#booking') go(location.hash.slice(1));
 })();
 </script>
 </body>
