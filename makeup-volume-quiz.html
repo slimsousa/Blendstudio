@@ -131,6 +131,13 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
 </head>
 <body>
 
+<!-- Inquire button: solid gold, same as the homepage -->
+<style>
+  nav a.nav-cta { display: inline-block; background: #b89a6e; border-color: #b89a6e; color: #2a2622; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; padding: 0.8rem 1.9rem; }
+  nav a.nav-cta:hover { background: #2a2622; border-color: #2a2622; color: #fff; }
+  @media (max-width: 900px) { nav a.nav-cta { font-size: 0.78rem; padding: 0.75rem 1.25rem; margin: -0.5rem 0; } nav .nav-home { margin-left: auto; } }
+  @media (max-width: 560px) { nav .nav-home { display: none; } }
+</style>
 <nav>
   <a href="index.html#hero-banner" class="nav-logo">Blend<span>.</span>Studio</a>
   <ul class="nav-links">
@@ -140,11 +147,11 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
     <li><a href="index.html#services">Services</a></li>
     <li class="nav-opt-2"><a href="index.html#process">How It Works</a></li>
     <li class="nav-opt-2"><a href="index.html#testimonials">Reviews</a></li>
-    <li class="nav-opt-1"><a href="index.html#booking">Contact</a></li>
+    <li class="nav-opt-1"><a href="index.html#inquire">Contact</a></li>
     <li><a href="blend-edit.html">The Blend Edit</a></li>
     <li><a class="nav-journal" href="blog.html">Journal</a></li>
   </ul>
-  <a href="index.html#booking" class="nav-cta">Check Your Date</a>
+  <a href="index.html#inquire" class="nav-cta">Inquire</a>
 </nav>
 
 <main>
@@ -185,7 +192,7 @@ src="https://www.facebook.com/tr?id=1183430170808355&ev=PageView&noscript=1"
         <p id="result-booking-line"></p>
       </div>
       <div class="result-actions">
-        <a href="index.html#booking" class="btn-result-primary">Book Blend Studio</a>
+        <a href="index.html#inquire" class="btn-result-primary">Book Blend Studio</a>
         <button type="button" class="btn-result-ghost" id="btn-retake">Take the Quiz Again</button>
       </div>
     </section>
